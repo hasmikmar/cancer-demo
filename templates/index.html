@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breast Cancer Prediction / Կրծքագեղձի քաղցկեղի կանխատեսում</title>
+<style>
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #e9eff5; color: #222; }
+  .wrap { max-width: 760px; margin: 24px auto; padding: 0 12px; }
+  .box { border: 1px solid #4a7fbd; background: #fff; }
+  .head { background: #4a7fbd; color: #fff; padding: 20px 14px; font-size: 1.4rem; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+         padding: 14px; border-bottom: 1px solid #a9c1df; }
+  .row:nth-child(even) { background: #dde7f2; }
+  .row:nth-child(odd)  { background: #eaf0f7; }
+  label { font-weight: bold; text-align: right; flex: 1; font-size: .95rem; }
+  input { width: 200px; padding: 12px; border: 1px solid #bbb; border-radius: 14px;
+          font-size: 1rem; box-sizing: border-box; }
+  .actions { background: #dde7f2; padding: 12px 14px; text-align: right; }
+  button { background: #4a7fbd; color: #fff; border: 0; border-radius: 22px; padding: 12px 22px;
+           font-size: 1rem; cursor: pointer; }
+  button:hover { background: #3b6a9f; }
+  .result { margin: 16px 0; padding: 16px; border-radius: 8px; border: 1px solid; }
+  .benign    { background: #e8f6ea; border-color: #7fc48a; }
+  .malignant { background: #fdecea; border-color: #e08a84; }
+  .warn  { background: #fff4e5; border: 1px solid #f0c27b; padding: 10px 14px; margin: 12px 0; border-radius: 8px; }
+  .error { background: #fdecea; border: 1px solid #e08a84; padding: 10px 14px; margin: 12px 0; border-radius: 8px; }
+  .note  { font-size: .85rem; color: #444; margin: 14px 0; }
+  @media (max-width: 560px) { .row { flex-direction: column; align-items: stretch; }
+                              label { text-align: left; } input { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  {% if result %}
+  <div class="result {{ result.label }}">
+    <h2 style="margin-top:0">Prediction / Կանխատեսում: {{ result.label|capitalize }}</h2>
+    <div>Benign / Բարորակ: <strong>{{ result.benign }}%</strong></div>
+    <div>Malignant / Չարորակ: <strong>{{ result.malignant }}%</strong></div>
+  </div>
+  {% if warnings %}
+  <div class="warn">These values are outside the range seen in the training data, so the result is less reliable:
+    {{ warnings|join(", ") }}.</div>
+  {% endif %}
+  {% endif %}
+
+  <form method="post" action="/predict" class="box">
+    <div class="head">SUBMISSION FORM</div>
+    {% for ft in features %}
+    <div class="row">
+      <label for="{{ ft.key }}">{{ ft.label_en }}/{{ ft.label_hy }}:</label>
+      <input id="{{ ft.key }}" name="{{ ft.key }}" type="text" inputmode="decimal" required
+             value="{{ values.get(ft.key, '') }}"
+             placeholder="Value range: {{ '%.2f'|format(ft.min) }} - {{ '%.2f'|format(ft.max) }}">
+    </div>
+    {% endfor %}
+    <div class="actions"><button type="submit">PREDICT / ԿԱՆԽԱՏԵՍԵԼ</button></div>
+  </form>
+
+  <p class="note"><strong>Educational demo only. / Միայն ուսումնական նպատակով։</strong>
+  Not a medical device and not a diagnosis. Nothing you enter is stored.
+  Model test accuracy: {{ (100 * accuracy)|round(1) }}%</p>
+</div>
+</body>
+</html>

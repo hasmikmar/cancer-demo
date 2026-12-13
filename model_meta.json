@@ -1,0 +1,90 @@
+{
+  "sklearn_version": "1.9.1",
+  "accuracy": 0.9737,
+  "classes": {
+    "0": "malignant",
+    "1": "benign"
+  },
+  "features": [
+    {
+      "key": "f0",
+      "column": "mean texture",
+      "label_en": "Texture Mean",
+      "label_hy": "Հյուսվածքի Միջին",
+      "min": 9.71,
+      "max": 39.28
+    },
+    {
+      "key": "f1",
+      "column": "mean area",
+      "label_en": "Area Mean",
+      "label_hy": "Տարածքի Միջին",
+      "min": 143.5,
+      "max": 2501.0
+    },
+    {
+      "key": "f2",
+      "column": "mean concavity",
+      "label_en": "Concavity Mean",
+      "label_hy": "Գոգավորության Միջին",
+      "min": 0.0,
+      "max": 0.4268
+    },
+    {
+      "key": "f3",
+      "column": "area error",
+      "label_en": "Area SE",
+      "label_hy": "Տարածքի SE",
+      "min": 6.802,
+      "max": 542.2
+    },
+    {
+      "key": "f4",
+      "column": "concavity error",
+      "label_en": "Concavity SE",
+      "label_hy": "Գոգավորության SE",
+      "min": 0.0,
+      "max": 0.396
+    },
+    {
+      "key": "f5",
+      "column": "fractal dimension error",
+      "label_en": "Fractal Dimension SE",
+      "label_hy": "Ֆրակտալի չափը SE",
+      "min": 0.0009,
+      "max": 0.0298
+    },
+    {
+      "key": "f6",
+      "column": "worst smoothness",
+      "label_en": "Smoothness Worst",
+      "label_hy": "Հարթության վատագույնը",
+      "min": 0.0712,
+      "max": 0.2226
+    },
+    {
+      "key": "f7",
+      "column": "worst concavity",
+      "label_en": "Concavity Worst",
+      "label_hy": "Գոգավորության վատագույնը",
+      "min": 0.0,
+      "max": 1.252
+    },
+    {
+      "key": "f8",
+      "column": "worst symmetry",
+      "label_en": "Symmetry Worst",
+      "label_hy": "Վատագույնը Սիմետրիայի",
+      "min": 0.1565,
+      "max": 0.6638
+    },
+    {
+      "key": "f9",
+      "column": "worst fractal dimension",
+      "label_en": "Fractal Dimension Worst",
+      "label_hy": "Ֆրակտալի չափի վատագույնը",
+      "min": 0.055,
+      "max": 0.2075
+    }
+  ]
+}
